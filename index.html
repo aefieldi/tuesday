@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Would Your Higher Self Choose? — VBD</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --p50:  #EEEDFE;
+    --p200: #AFA9EC;
+    --p400: #7F77DD;
+    --p600: #534AB7;
+    --p800: #3C3489;
+    --pk50:  #FBEAF0;
+    --pk200: #ED93B1;
+    --pk400: #D4537E;
+    --bg:    #faf9ff;
+    --surf:  #ffffff;
+    --surf2: #f4f2fd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 10% 0%, rgba(175,169,236,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 100%, rgba(212,83,126,0.10) 0%, transparent 60%);
+    min-height: 100vh;
+    color: var(--p800);
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    margin-bottom: 28px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .progress-wrap.visible { opacity: 1; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--p400);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--p50);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--p400), var(--pk400));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  /* SCREEN */
+  .screen {
+    display: none;
+    animation: fadeIn 0.45s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surf);
+    border: 1px solid var(--p200);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 4px 24px rgba(127,119,221,0.07);
+    margin-bottom: 16px;
+  }
+
+  /* LOGO / BADGE */
+  .badge {
+    display: inline-block;
+    background: var(--p50);
+    border: 1px solid var(--p200);
+    color: var(--p600);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.1;
+    color: var(--p800);
+    margin-bottom: 10px;
+  }
+  h1 .gradient-text {
+    background: linear-gradient(135deg, var(--p400) 0%, var(--pk400) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(20px, 4vw, 26px);
+    color: var(--p800);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--p600);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .body-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--p800);
+    opacity: 0.85;
+    margin-bottom: 24px;
+  }
+
+  /* QUESTION */
+  .q-number {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pk400);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--p800);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .q-hint {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--p400);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  /* TEXTAREA */
+  textarea {
+    width: 100%;
+    background: var(--surf2);
+    border: 1.5px solid var(--p200);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--p800);
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 110px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--p400); }
+  textarea::placeholder { color: var(--p200); font-style: italic; }
+
+  /* RADIO OPTIONS */
+  .radio-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surf2);
+    border: 1.5px solid var(--p200);
+    border-radius: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: var(--p800);
+    line-height: 1.4;
+  }
+  .radio-option:hover { border-color: var(--p400); background: var(--p50); }
+  .radio-option.selected {
+    border-color: var(--p400);
+    background: var(--p50);
+    box-shadow: 0 2px 12px rgba(127,119,221,0.15);
+  }
+  .radio-option input[type="radio"] { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px; min-width: 18px;
+    border: 2px solid var(--p200);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .radio-option.selected .radio-dot {
+    border-color: var(--p400);
+    background: var(--p400);
+  }
+  .radio-option.selected .radio-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+  .radio-other-input {
+    display: none;
+    margin-top: 8px;
+    width: 100%;
+    background: var(--surf2);
+    border: 1.5px solid var(--p200);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: var(--p800);
+    outline: none;
+  }
+  .radio-other-input:focus { border-color: var(--p400); }
+  .radio-other-input.visible { display: block; }
+
+  /* SLIDER */
+  .slider-wrap { margin-bottom: 4px; }
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--p400);
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .slider-value-display {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 38px;
+    color: var(--p400);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .slider-mood {
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--pk400);
+    margin-bottom: 14px;
+    min-height: 20px;
+    transition: all 0.2s;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--p400) 0%, var(--p400) calc(var(--pct, 40%) ), var(--p50) calc(var(--pct, 40%)));
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    background: var(--surf);
+    border: 3px solid var(--p400);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(127,119,221,0.3);
+    cursor: pointer;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--p400);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 14px 28px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(127,119,221,0.3);
+    transition: all 0.2s;
+    text-decoration: none;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .btn-primary:hover {
+    background: var(--p600);
+    box-shadow: 0 6px 24px rgba(127,119,221,0.4);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--pk400);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 14px 28px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(212,83,126,0.25);
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .btn-secondary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--p400);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1.5px solid var(--p200);
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .btn-ghost:hover { border-color: var(--p400); background: var(--p50); }
+
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .nav-row .btn-ghost { width: auto; flex: 1; margin-top: 0; }
+  .nav-row .btn-primary { width: auto; flex: 2; margin-top: 0; }
+
+  /* RESULT CARDS */
+  .result-section {
+    background: var(--surf);
+    border: 1px solid var(--p200);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 12px rgba(127,119,221,0.06);
+  }
+  .result-section.blush {
+    border-color: var(--pk200);
+    background: var(--pk50);
+  }
+  .result-section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--p400);
+    margin-bottom: 8px;
+  }
+  .result-section.blush .result-section-label { color: var(--pk400); }
+  .result-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--p800);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .result-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--p800);
+    opacity: 0.88;
+  }
+  .model-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .model-signal.membership {
+    background: var(--p50);
+    color: var(--p600);
+    border: 1px solid var(--p200);
+  }
+  .model-signal.highticket {
+    background: var(--pk50);
+    color: var(--pk400);
+    border: 1px solid var(--pk200);
+  }
+  .model-signal.hybrid {
+    background: #f8f4fe;
+    color: var(--p600);
+    border: 1px solid var(--p200);
+  }
+
+  .closing-quote {
+    text-align: center;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--p600);
+    background: var(--p50);
+    border-radius: 16px;
+    padding: 24px 20px;
+    margin: 14px 0;
+    border: 1px solid var(--p200);
+  }
+
+  .cta-box {
+    text-align: center;
+    padding: 28px 24px;
+    background: linear-gradient(135deg, var(--p50) 0%, var(--pk50) 100%);
+    border-radius: 16px;
+    border: 1px solid var(--p200);
+    margin-top: 14px;
+  }
+  .cta-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--p800);
+    margin-bottom: 16px;
+    opacity: 0.85;
+  }
+  .cta-link {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--p400), var(--pk400));
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 13px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(127,119,221,0.3);
+    transition: all 0.2s;
+  }
+  .cta-link:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* WELCOME SCREEN decorative elements */
+  .welcome-emoji {
+    font-size: 40px;
+    margin-bottom: 16px;
+    display: block;
+    text-align: center;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--p200), transparent);
+    margin: 20px 0;
+  }
+  .note-box {
+    background: var(--p50);
+    border-left: 3px solid var(--p400);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--p600);
+    font-style: italic;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 24px 20px; }
+    .nav-row { flex-direction: column; }
+    .nav-row .btn-ghost, .nav-row .btn-primary { width: 100%; flex: unset; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label">
+      <span>Your Higher Self Reading</span>
+      <span id="progressText">Question 1 of 5</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 0: WELCOME ========== -->
+  <div class="screen active" id="screen-0">
+    <div class="card">
+      <span class="welcome-emoji">✨</span>
+      <div style="text-align:center; margin-bottom:20px;">
+        <span class="badge">Visibility by Design</span>
+      </div>
+      <h1 style="text-align:center;">What Would Your <span class="gradient-text">Higher Self</span> Choose?</h1>
+      <p class="subtitle" style="text-align:center;">A 5-question decision tool to stop the spiral and get clear — from the inside out.</p>
+      <div class="divider"></div>
+      <p class="body-text">
+        This isn't about the math. The math comes after. This is about what your most actualized self actually wants — and building the business model that makes that possible.
+      </p>
+      <div class="note-box">
+        Answer honestly. No one's watching. There is no right answer — only yours. 🌙
+      </div>
+      <button class="btn-primary" onclick="goTo(1)">Begin ✨</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 1: TUESDAY ========== -->
+  <div class="screen" id="screen-1">
+    <div class="card">
+      <div class="q-number">Question 1 of 5</div>
+      <div class="q-text">Describe your ideal boring Tuesday.</div>
+      <div class="q-hint">Not a launch day. Not a viral day. Just a regular Tuesday when everything is working. What time do you wake up? What do you do first? Who do you interact with? What does your work look like? Be specific.</div>
+      <textarea id="q1" placeholder="I wake up at 8am, make coffee, check my Skool dashboard and see 3 new members joined overnight..." rows="6"></textarea>
+      <div class="nav-row">
+        <button class="btn-ghost" onclick="goTo(0)">← Back</button>
+        <button class="btn-primary" onclick="goToQ(2)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 2: THE DRAIN ========== -->
+  <div class="screen" id="screen-2">
+    <div class="card">
+      <div class="q-number">Question 2 of 5</div>
+      <div class="q-text">What part of your current business model drains you the most?</div>
+      <div class="q-hint">Be honest — what do you dread, avoid, or feel quietly resentful about?</div>
+      <textarea id="q2" placeholder="Discovery calls. I dread them. I'm on by the time we're done, but getting there feels like pulling teeth..." rows="5"></textarea>
+      <div class="nav-row">
+        <button class="btn-ghost" onclick="goTo(1)">← Back</button>
+        <button class="btn-primary" onclick="goToQ(3)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 3: THE FEAR ========== -->
+  <div class="screen" id="screen-3">
+    <div class="card">
+      <div class="q-number">Question 3 of 5</div>
+      <div class="q-text">What's the real fear behind NOT switching to a lower-ticket model?</div>
+      <div class="q-hint">Pick the one that hits closest to home — even if you don't want to admit it.</div>
+      <div class="radio-group" id="q3-group">
+        <label class="radio-option" onclick="selectRadio('q3', 'failure')">
+          <input type="radio" name="q3" value="failure">
+          <div class="radio-dot"></div>
+          <span>💸 People will think I failed or couldn't sell high-ticket</span>
+        </label>
+        <label class="radio-option" onclick="selectRadio('q3', 'money')">
+          <input type="radio" name="q3" value="money">
+          <div class="radio-dot"></div>
+          <span>🙈 I'll make less money and it won't be worth it</span>
+        </label>
+        <label class="radio-option" onclick="selectRadio('q3', 'clients')">
+          <input type="radio" name="q3" value="clients">
+          <div class="radio-dot"></div>
+          <span>🫣 Low-ticket clients won't show up or do the work</span>
+        </label>
+        <label class="radio-option" onclick="selectRadio('q3', 'tech')">
+          <input type="radio" name="q3" value="tech">
+          <div class="radio-dot"></div>
+          <span>🧠 I don't know how to build a community / I'm not tech savvy</span>
+        </label>
+        <label class="radio-option" onclick="selectRadio('q3', 'other')">
+          <input type="radio" name="q3" value="other">
+          <div class="radio-dot"></div>
+          <span>Something else</span>
+        </label>
+      </div>
+      <input type="text" id="q3-other" class="radio-other-input" placeholder="What's the real fear for you?" />
+      <div class="nav-row">
+        <button class="btn-ghost" onclick="goTo(2)">← Back</button>
+        <button class="btn-primary" onclick="goToQ(4)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 4: SUSTAINABILITY ========== -->
+  <div class="screen" id="screen-4">
+    <div class="card">
+      <div class="q-number">Question 4 of 5</div>
+      <div class="q-text">How sustainable is your current model — emotionally, energetically, and financially?</div>
+      <div class="q-hint">Be real with yourself here. Your nervous system knows the answer.</div>
+      <div class="slider-wrap">
+        <div class="slider-value-display" id="sliderVal">5</div>
+        <div class="slider-mood" id="sliderMood">Functional, but not thriving</div>
+        <input type="range" id="q4" min="1" max="10" value="5" oninput="updateSlider(this.value)">
+        <div class="slider-labels">
+          <span>1 — Running on fumes</span>
+          <span>10 — Could do this forever</span>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-ghost" onclick="goTo(3)">← Back</button>
+        <button class="btn-primary" onclick="goToQ(5)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 5: THE DREAM ========== -->
+  <div class="screen" id="screen-5">
+    <div class="card">
+      <div class="q-number">Question 5 of 5</div>
+      <div class="q-text">If you couldn't fail and no one was watching — what would you build?</div>
+      <div class="q-hint">What kind of community, offer, or business would actually light you up? Let yourself say it out loud.</div>
+      <textarea id="q5" placeholder="Honestly? A place where women like me could just..." rows="5"></textarea>
+      <button class="btn-primary" onclick="generateReading()">✨ Get My Higher Self Reading</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 6: READING ========== -->
+  <div class="screen" id="screen-6">
+
+    <div style="text-align:center; margin-bottom:24px;">
+      <span class="badge">Your Higher Self Reading</span>
+      <h2 style="margin-top:12px;">Here's what she wants you to know. 💜</h2>
+    </div>
+
+    <!-- Section 1: Tuesday -->
+    <div class="result-section" id="result-tuesday">
+      <div class="result-section-label">What Your Tuesday Is Telling You</div>
+      <div class="model-signal" id="model-signal-badge"></div>
+      <div class="result-text" id="result-tuesday-text"></div>
+    </div>
+
+    <!-- Section 2: The Drain -->
+    <div class="result-section" id="result-drain">
+      <div class="result-section-label">The Drain You Named</div>
+      <div class="result-section-title" id="result-drain-title"></div>
+      <div class="result-text" id="result-drain-text"></div>
+    </div>
+
+    <!-- Section 3: Fear Reframe -->
+    <div class="result-section blush" id="result-fear">
+      <div class="result-section-label">The Fear Reframe</div>
+      <div class="result-section-title" id="result-fear-title"></div>
+      <div class="result-text" id="result-fear-text"></div>
+    </div>
+
+    <!-- Section 4: Next Step -->
+    <div class="result-section" id="result-next">
+      <div class="result-section-label">Your Aligned Next Step</div>
+      <div class="result-section-title" id="result-next-title"></div>
+      <div class="result-text" id="result-next-text"></div>
+    </div>
+
+    <!-- Closing -->
+    <div class="closing-quote" id="result-closing"></div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <p>Ready to build the model your higher self just chose? Everything you need is inside Spiritual Business Skool — including the tools to make it simple, visible, and yours. 💜</p>
+      <a href="https://skool.com/amanda/about" class="cta-link" target="_blank">Join for $8/month →</a>
+    </div>
+
+    <button class="btn-ghost" onclick="resetTool()" style="margin-top:14px;">↩ Start Over</button>
+
+  </div>
+
+</div>
+
+<script>
+  // ——— STATE ———
+  const state = { currentScreen: 0, q3Selected: null };
+
+  // ——— NAVIGATION ———
+  function goTo(n) {
+    document.getElementById('screen-' + state.currentScreen).classList.remove('active');
+    state.currentScreen = n;
+    document.getElementById('screen-' + n).classList.add('active');
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToQ(n) {
+    // Validate current question
+    if (n === 2 && !document.getElementById('q1').value.trim()) {
+      shakeField('q1'); return;
+    }
+    if (n === 3 && !document.getElementById('q2').value.trim()) {
+      shakeField('q2'); return;
+    }
+    if (n === 4 && !state.q3Selected) {
+      alert('Please pick the fear that resonates most. 💜'); return;
+    }
+    if (n === 5 && !document.getElementById('q5').value.trim()) {
+      // going back from results? just go
+    }
+    goTo(n);
+  }
+
+  function shakeField(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = 'var(--pk400)';
+    el.focus();
+    setTimeout(() => el.style.borderColor = '', 1500);
+  }
+
+  function updateProgress(screen) {
+    const pw = document.getElementById('progressWrap');
+    const fill = document.getElementById('progressFill');
+    const label = document.getElementById('progressText');
+    if (screen === 0 || screen === 6) {
+      pw.classList.remove('visible');
+    } else {
+      pw.classList.add('visible');
+      const pct = ((screen - 1) / 5) * 100;
+      fill.style.width = pct + '%';
+      fill.style.setProperty('--pct', pct + '%');
+      if (screen <= 5) label.textContent = 'Question ' + screen + ' of 5';
+    }
+  }
+
+  // ——— RADIO ———
+  function selectRadio(name, value) {
+    document.querySelectorAll('#q3-group .radio-option').forEach(el => el.classList.remove('selected'));
+    const clicked = document.querySelector(`#q3-group .radio-option input[value="${value}"]`);
+    if (clicked) clicked.closest('.radio-option').classList.add('selected');
+    state.q3Selected = value;
+    const otherInput = document.getElementById('q3-other');
+    if (value === 'other') {
+      otherInput.classList.add('visible');
+    } else {
+      otherInput.classList.remove('visible');
+    }
+  }
+
+  // ——— SLIDER ———
+  const sliderMoods = {
+    1: "Running on fumes 🔥", 2: "Depleted, not sustainable",
+    3: "Holding on by a thread", 4: "Getting through it",
+    5: "Functional, but not thriving", 6: "Okay — better some days than others",
+    7: "Mostly good — some rough edges", 8: "Pretty solid, actually",
+    9: "Strong — just looking for the next level", 10: "I could do this forever ✨"
+  };
+  function updateSlider(val) {
+    document.getElementById('sliderVal').textContent = val;
+    document.getElementById('sliderMood').textContent = sliderMoods[val];
+    const pct = ((val - 1) / 9) * 100;
+    const slider = document.getElementById('q4');
+    slider.style.background = `linear-gradient(90deg, var(--p400) 0%, var(--p400) ${pct}%, var(--p50) ${pct}%)`;
+  }
+  // Init slider background
+  updateSlider(5);
+
+  // ——— READING GENERATION ———
+  function generateReading() {
+    const q5val = document.getElementById('q5').value.trim();
+    if (!q5val) { shakeField('q5'); return; }
+
+    const q1 = document.getElementById('q1').value.trim().toLowerCase();
+    const q2 = document.getElementById('q2').value.trim().toLowerCase();
+    const q3 = state.q3Selected;
+    const q4 = parseInt(document.getElementById('q4').value);
+    const q5 = document.getElementById('q5').value.trim();
+
+    // ——— SECTION 1: MODEL SIGNAL from Q1 ———
+    const membershipKeywords = ['community','members','dashboard','skool','automated','passive','morning','flow','freedom','recurring','scale','notifications','inbox','membership','flexible'];
+    const highTicketKeywords  = ['client','session','call','1:1','together','deep','transform','coaching','personal','work with'];
+    let membershipHits = membershipKeywords.filter(w => q1.includes(w)).length;
+    let highTicketHits  = highTicketKeywords.filter(w => q1.includes(w)).length;
+    let modelSignal = membershipHits >= highTicketHits ? 'membership' : 'highticket';
+    if (Math.abs(membershipHits - highTicketHits) <= 1) modelSignal = 'hybrid';
+
+    const signalBadge = document.getElementById('model-signal-badge');
+    const tuesdayText = document.getElementById('result-tuesday-text');
+
+    const tuesdayResponses = {
+      membership: `The Tuesday you described has a specific quality to it — there's space in it. Room for your business to run without you running it. That's not laziness, that's architecture. Your higher self has already chosen the model that creates that kind of morning. She built it so you could have it every Tuesday, not just the good ones.`,
+      highticket:  `The Tuesday you described is intimate. There's one person at the center of it, and you light up serving them. That's real — and it's worth building around. Your higher self isn't asking you to blow this up. She's asking you to protect the depth by getting more intentional about who earns access to it.`,
+      hybrid:      `Your Tuesday has two energies in it: freedom and depth. You want the spaciousness of a system that runs, AND you want the intimacy of real transformation work. That's not a contradiction — that's a hybrid model waiting to be designed. Your higher self wants both. She built something that holds both.`
+    };
+
+    const signalLabels = {
+      membership: '✅ Model Signal: Membership',
+      highticket:  '✅ Model Signal: High-Ticket',
+      hybrid:      '✅ Model Signal: Hybrid Approach'
+    };
+
+    signalBadge.className = 'model-signal ' + modelSignal;
+    signalBadge.textContent = signalLabels[modelSignal];
+    tuesdayText.textContent = tuesdayResponses[modelSignal];
+
+    // ——— SECTION 2: THE DRAIN ———
+    const drainKeywords = {
+      calls:    ['call','calls','discovery','phone','video','zoom','meet','book','scheduling'],
+      dms:      ['dm','dms','messages','messaging','inbox','following up','follow up','follow-up','chase'],
+      launch:   ['launch','launches','launching','live','masterclass','webinar','promotion','selling'],
+      creation: ['content','create','creating','post','posting','writing','film','record'],
+      client:   ['client','clients','demanding','expectations','revision','manage','boundary','draining']
+    };
+
+    let detectedDrain = 'general';
+    let drainMax = 0;
+    for (const [key, words] of Object.entries(drainKeywords)) {
+      const hits = words.filter(w => q2.includes(w)).length;
+      if (hits > drainMax) { drainMax = hits; detectedDrain = key; }
+    }
+
+    const drainTitles = {
+      calls:    '"I dread the calls."',
+      dms:      '"I\'m exhausted by the back-and-forth."',
+      launch:   '"The launches are burning me out."',
+      creation: '"The content feels like a grind."',
+      client:   '"Managing client expectations is depleting me."',
+      general:  '"This is not how I want to spend my energy."'
+    };
+
+    const drainTexts = {
+      calls:    `Your higher self heard you say the calls drain you. The version of you two years from now has already stopped doing them as her primary conversion mechanism. She built a system where people self-select before they ever talk to her — and she only gets on calls with people she's genuinely excited to work with. The membership model was designed for exactly this. Low-barrier entry, high-trust conversion, no phone tag.`,
+      dms:      `Your higher self heard you say the back-and-forth is exhausting you. She designed a system where interested people find their way to her — without her having to chase anyone. That version of you exists. She just needed you to admit the current model wasn't sustainable first.`,
+      launch:   `Your higher self heard you say live launching is depleting. She knows. She's been there. That's exactly why she built something evergreen — where new members can find her and join on a Tuesday afternoon without a five-day event. The model your higher self chose doesn't require a launch to pay her. It just requires consistency.`,
+      creation: `Your higher self heard you say content creation is starting to feel like performance. She built a system where one piece of content becomes five, and five become visible across every platform she cares about — without starting from scratch every week. She works with her energy, not against it. That tool exists, by the way. It's already in your hands.`,
+      client:   `Your higher self heard you say client management is taking something from you. She knows the difference between service and sacrifice — and she stopped confusing them. The model she built lets her choose who she goes deep with. She only takes on clients she knows can receive what she has to give. Everyone else gets the community first.`,
+      general:  `Your higher self heard you. She didn't judge the drain — she just noted it. The version of you two years from now has already made the change you've been circling. She did it before she felt fully ready. That's the only way it happens.`
+    };
+
+    document.getElementById('result-drain-title').textContent = drainTitles[detectedDrain];
+    document.getElementById('result-drain-text').textContent  = drainTexts[detectedDrain];
+
+    // ——— SECTION 3: FEAR REFRAME ———
+    const fearTitles = {
+      failure:  '"They\'ll think I failed."',
+      money:    '"I\'ll make less money."',
+      clients:  '"Low-ticket clients won\'t show up."',
+      tech:     '"I\'m not a tech person."',
+      other:    '"The fear I\'ve been avoiding."'
+    };
+
+    const fearTexts = {
+      failure:  `The version of you who cares what other people think of your pricing is not your higher self — that's your ego protecting a story that was never really yours to begin with. Your higher self knows that building something sustainable IS the sophisticated move. The most successful women you admire have all burned down a model that stopped working. That's not failure. That's evolution. Anyone who doesn't understand that isn't your audience.`,
+      money:    `The math on this fear is the first thing your higher self wants to dissolve. She wants you to look at it clearly: one client at $8,000 has the same volatility as losing one client. A community of 1,000 people at $8 a month is $8,000 that doesn't disappear when one person decides to leave. She built recurring revenue on purpose — because her nervous system needed safety, not one-time windfalls. Run the math on what 1,000 people paying $8 actually looks like before you talk yourself out of it.`,
+      clients:  `She heard this fear. And then she went and tested it — and found that even a small investment completely changes how people show up. She's not serving everyone. She's attracting the ones who are a yes before they even meet her. The low-ticket price isn't the filter — her energy, her content, and her standards are the filter. The community took care of the rest.`,
+      tech:     `Your higher self laughed a little at this one — warmly. She was exactly where you are, and she figured it out one tool at a time. She didn't become a tech wizard overnight. She just stayed curious long enough to build the thing, and then the thing built momentum, and then the momentum made the tech irrelevant because it was working. You don't need to be tech savvy. You need to be willing to be a beginner for 30 days. That's it.`,
+      other:    `Whatever fear is living underneath your surface answer — your higher self has already looked it in the face. She didn't defeat it. She didn't wait until it was gone. She made the move and brought the fear with her, because she knew the only way out was through. That's not bravery. That's just deciding your vision matters more than the discomfort. It does.`
+    };
+
+    const fearKey = (q3 === 'other') ? 'other' : q3;
+    document.getElementById('result-fear-title').textContent = fearTitles[fearKey] || fearTitles.other;
+    document.getElementById('result-fear-text').textContent  = fearTexts[fearKey]  || fearTexts.other;
+
+    // ——— SECTION 4: SUSTAINABILITY ———
+    const nextTitles = {
+      low:  'Your nervous system is asking for relief.',
+      mid:  'You\'re functional, but the window is now.',
+      high: 'You\'re not burned out. You\'re ready to expand.'
+    };
+    const nextTexts = {
+      low:  `The next step is protection, not optimization. Before you build anything new — rest. Seriously. Your higher self doesn't build her best work from empty. She built it from overflow. Right now the most aligned business move is to stop doing the thing that's depleting you fastest, even if it's scary, and create even a small amount of space. From that space, the next thing will show itself clearly. You don't need another strategy. You need margin.`,
+      mid:  `You're functional but not thriving — and you know it. Here's what your higher self wants you to know: this is the window. Not when it breaks. Not when you're desperate. Now, while you still have the capacity to build something intentionally. Make one change before the depletion becomes a decision you're forced to make under pressure. You have the clarity. You just need to choose it.`,
+      high: `You're not burned out — you're bored. Or restless. Or you can feel the ceiling. The next level doesn't require blowing things up. It requires addition, not subtraction. What your higher self built next wasn't a replacement for what was working — it was the layer on top of it. The community. The recurring revenue. The scale. She added it while the high-ticket was still running, and then she let the math speak for itself.`
+    };
+
+    let sustainLevel = q4 <= 4 ? 'low' : q4 <= 7 ? 'mid' : 'high';
+    document.getElementById('result-next-title').textContent = nextTitles[sustainLevel];
+    document.getElementById('result-next-text').textContent  = nextTexts[sustainLevel];
+
+    // ——— CLOSING: extract dream words from Q5 ———
+    const dreamWords = q5.length > 60 ? q5.substring(0, 60).replace(/[.!?,]/g, '') + '...' : q5;
+    document.getElementById('result-closing').innerHTML =
+      `Your higher self didn't give you that vision — "<em>${dreamWords}</em>" — to torture you. She gave it to you because it's possible.<br><br>What is meant for you cannot miss you. But it will wait for you to say yes. ✨`;
+
+    goTo(6);
+  }
+
+  // ——— RESET ———
+  function resetTool() {
+    document.getElementById('q1').value = '';
+    document.getElementById('q2').value = '';
+    document.getElementById('q5').value = '';
+    document.getElementById('q4').value = 5; updateSlider(5);
+    document.querySelectorAll('#q3-group .radio-option').forEach(el => el.classList.remove('selected'));
+    document.getElementById('q3-other').classList.remove('visible');
+    document.getElementById('q3-other').value = '';
+    state.q3Selected = null;
+    goTo(0);
+  }
+</script>
+</body>
+</html>
